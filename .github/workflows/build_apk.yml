@@ -1,0 +1,23 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-tracker-apk
+          path: ${{ steps.build.outputs.artifact-path }}
+          archive: false
