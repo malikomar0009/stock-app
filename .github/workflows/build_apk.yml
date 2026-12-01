@@ -14,6 +14,7 @@ jobs:
         uses: flet-dev/flet-build-action@v1
         with:
           target: apk
+          args: --python-version 3.12 --android-abi arm64-v8a
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
